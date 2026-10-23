@@ -13,7 +13,7 @@ const TaskForm = ({ onTaskAdded }) => {
       setError('Title cannot be empty');
       return;
     }
-    
+
     setError('');
     const newTask = {
       title,
@@ -22,14 +22,16 @@ const TaskForm = ({ onTaskAdded }) => {
       priority
     };
 
-    const success = await onTaskAdded(newTask);
-    if (success) {
+    // Issue 2: use try/catch so the re-thrown error message from handleAddTask
+    // is displayed directly instead of a generic fallback
+    try {
+      await onTaskAdded(newTask);
       setTitle('');
       setDescription('');
       setDueDate('');
       setPriority('Medium');
-    } else {
-      setError('Failed to save task. Please try again.');
+    } catch (err) {
+      setError(err.message || 'Failed to save task. Please try again.');
     }
   };
 

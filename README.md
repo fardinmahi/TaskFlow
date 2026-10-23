@@ -1,59 +1,86 @@
-# task-flow!
+# TaskFlow
 
-hi! this is my simple task manager project. it lets you add, edit, delete and check off tasks. it even shows when you created them and if they are overdue!
+A full-stack task manager that lets you add, edit, delete, and check off tasks. It shows creation dates, due dates, priority levels, and explicit task status — and flags overdue items automatically.
 
-## tech stack used
-- **frontend:** React and plain CSS (no heavy frameworks)
-- **backend:** Node.js with Express
-- **database:** MongoDB (using Mongoose)
+## Tech Stack
 
-## prerequisites
-you will need a few things installed on your computer before running this:
-- **Node.js** (i used a recent version, comes with npm)
-- **MongoDB** (needs to be installed and running on your local machine)
+- **Frontend:** React, plain CSS
+- **Backend:** Node.js, Express
+- **Database:** MongoDB (via Mongoose)
+- **Testing:** Jest, Supertest, mongodb-memory-server
 
-## step-by-step local setup instructions
+## Prerequisites
 
-first, download or clone this repository to your computer.
+Make sure the following are installed before running the project:
 
-### 1. setup the backend
-1. open a terminal and go into the backend folder:
-   ```bash
-   cd backend
-   ```
-2. install all the node packages:
-   ```bash
-   npm install
-   ```
-3. copy the example env file to create your real one:
-   ```bash
-   cp .env.example .env
-   ```
-   *(never commit the real .env file!)*
+- **Node.js v18 or higher** (includes npm) — download from [nodejs.org](https://nodejs.org/)
+- **MongoDB** — install and run locally (default port 27017), or provide a remote URI in `.env`
 
-### 2. database initialisation
-you don't need a special script to seed the database. just make sure your local mongodb is running (usually on port 27017). the first time you add a task in the app, the database and collection will be created automatically by mongoose!
+You can verify your Node version with:
+```bash
+node --version
+```
 
-### 3. run the backend
-while still inside the `backend` folder, run:
+## Step-by-Step Local Setup
+
+First, clone or download this repository.
+
+### 1. Set Up the Backend
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+```
+
+Edit `.env` if you need to change the MongoDB URI or port (defaults work for a local MongoDB install).
+
+> **Never commit your real `.env` file!**
+
+### 2. Database Initialisation
+
+No seed script is required. Ensure your local MongoDB is running (usually on port 27017). Mongoose will create the database and collection automatically the first time you add a task.
+
+### 3. Run the Backend
+
+Inside the `backend` folder:
+
 ```bash
 npm run dev
 ```
-(it should say connected to mongodb and running on port 5002).
 
-### 4. run the frontend
-1. open a NEW terminal window (keep the backend running).
-2. go into the frontend folder:
-   ```bash
-   cd frontend
-   ```
-3. install packages here too:
-   ```bash
-   npm install
-   ```
-4. start the frontend app:
-   ```bash
-   npm start
-   ```
+You should see: `Connected to MongoDB` and `Server running on port 5002`.
 
-your browser should automatically open `http://localhost:3000` and the app is ready to use!
+### 4. Run the Frontend
+
+Open a **new** terminal window (keep the backend running):
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Your browser should open automatically at `http://localhost:3000`.
+
+## Running the Backend Tests
+
+The backend includes automated unit tests (task creation and validation). To run them:
+
+```bash
+cd backend
+npm test
+```
+
+Jest will spin up an in-memory MongoDB instance, run all tests, and report results — no live database connection needed.
+
+## Bonus Features Implemented
+
+- **Status Filter Bar:** Filter tasks seamlessly by All, Pending, or Completed.
+- **Due Dates & Overdue Highlighting:** Due date picker with automated visual indicators for overdue, uncompleted items.
+- **Priority Management:** Priority tagging (Low, Medium, High) with automatic priority-weighted ordering.
+- **Automated Backend Testing:** Supertest and Jest integration tests covering task creation, empty title validation, and database operations with an in-memory database.
+
+## AI Assistance Disclosure
+
+This project was developed with the assistance of an AI coding tool (Antigravity / Google DeepMind). The AI was used to help scaffold components, suggest fixes for validation logic, and review code for correctness. All code was reviewed and verified by the author.

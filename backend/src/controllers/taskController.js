@@ -1,4 +1,8 @@
 const Task = require('../models/Task');
+const mongoose = require('mongoose');
+
+// Helper: validate MongoDB ObjectId format and return 400 early
+const isValidId = (id) => mongoose.Types.ObjectId.isValid(id);
 
 // GET /api/tasks
 exports.getTasks = async (req, res) => {
@@ -27,6 +31,10 @@ exports.createTask = async (req, res) => {
 
 // PUT /api/tasks/:id
 exports.updateTask = async (req, res) => {
+  // Fix 4: validate ObjectId format before hitting Mongoose
+  if (!isValidId(req.params.id)) {
+    return res.status(400).json({ error: 'Invalid task ID format' });
+  }
   try {
     const { title } = req.body;
     if (title !== undefined && title.trim() === '') {
@@ -44,6 +52,10 @@ exports.updateTask = async (req, res) => {
 
 // PATCH /api/tasks/:id/toggle
 exports.toggleTaskStatus = async (req, res) => {
+  // Fix 4: validate ObjectId format before hitting Mongoose
+  if (!isValidId(req.params.id)) {
+    return res.status(400).json({ error: 'Invalid task ID format' });
+  }
   try {
     const task = await Task.findById(req.params.id);
     if (!task) {
@@ -59,6 +71,10 @@ exports.toggleTaskStatus = async (req, res) => {
 
 // DELETE /api/tasks/:id
 exports.deleteTask = async (req, res) => {
+  // Fix 4: validate ObjectId format before hitting Mongoose
+  if (!isValidId(req.params.id)) {
+    return res.status(400).json({ error: 'Invalid task ID format' });
+  }
   try {
     const task = await Task.findByIdAndDelete(req.params.id);
     if (!task) {
